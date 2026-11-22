@@ -12,7 +12,7 @@
   };
 
   /* ---------- réglages du site ---------- */
-  const CAL = 'https://calendly.com/guehinadje-ivoryconsulting/audit'; // à remplacer par l'événement Calendly de 30 minutes
+  const CAL = 'https://calendly.com/guehinadje-ivoryconsulting/audit'; // événement « Audit Scan C.R.E.O.L.E. », 30 min
   const SCAN_ENDPOINT = 'https://hook.us2.make.com/jn3cf5ihh218lo8i3u3l17l4kou1qmhv';  // webhook Make « [IC] Scan C.R.E.O.L.E. · site V5 » : contact Brevo (liste 7) et email de résultat
   /* TVA : passer franchise à false le jour où la franchise en base cesse de s'appliquer.
      Les prix restent saisis hors taxes dans les pages (data-ht) : rien d'autre à modifier. */
@@ -20,7 +20,10 @@
 
   /* ---------- en-tête et menu ---------- */
   const nav = $('#nav'), burger = $('#burger'), menu = $('#menu');
-  burger?.addEventListener('click', () => { const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
+  const setMenu = o => { if (!menu || !burger) return; menu.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu'); };
+  burger?.addEventListener('click', e => { e.stopPropagation(); setMenu(!menu.classList.contains('open')); });
+  menu?.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', e => { if (menu?.classList.contains('open') && !e.target.closest('#menu')) setMenu(false); });
   const onScroll = () => nav?.classList.toggle('scrolled', scrollY > 30);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   $$('.dd').forEach(dd => {
@@ -31,6 +34,7 @@
   addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     $$('.dd.open').forEach(d => { d.classList.remove('open'); $('.dd-btn', d).setAttribute('aria-expanded', false); });
+    if (menu?.classList.contains('open')) { setMenu(false); burger.focus(); }
     closeModal();
   });
 
@@ -58,10 +62,10 @@
     show(0);
     const lettersEl = $('.letters');
     if (!reduce && lettersEl) {
-      const start = () => { auto = setInterval(() => show((cur + 1) % Ls.length, true), 4200); };
+      const start = () => { let n = 0; auto = setInterval(() => { show((cur + 1) % Ls.length, true); if (++n >= Ls.length) clearInterval(auto); }, 4200); };
       const lio = new IntersectionObserver(es => { if (es[0].isIntersecting && !auto) start(); }, { threshold: .4 });
       lio.observe(lettersEl);
-      lettersEl.addEventListener('pointerenter', () => { clearInterval(auto); auto = 1; });
+      ['pointerenter', 'focusin', 'pointerdown'].forEach(ev => lettersEl.addEventListener(ev, () => { clearInterval(auto); auto = 1; }));
     }
   }
 
@@ -107,10 +111,10 @@
     marge: { st: ['m', 'Mesuré'], t: 'En Guadeloupe, la marge de décision est le grand levier',
       intro: 'Les trois indicateurs les plus défavorables à la Guadeloupe dans l\'enquête Conditions de travail portent tous sur la marge de décision des salariés.',
       chart: () => hbars('Appliquent strictement les consignes', [['Guadeloupe', 44, 'a'], ['France', 33, '']], 50, v => v + ' %') + hbars('Peuvent choisir la façon d\'atteindre leurs objectifs', [['Guadeloupe', 77, 'a'], ['France', 80, '']], 100, v => v + ' %') + hbars('Peuvent modifier leurs priorités', [['Guadeloupe', 50, 'a'], ['France', 60, '']], 70, v => v + ' %'),
-      src: 'Enquête Conditions de travail 2013, résultats pour la Guadeloupe comparés au national.',
+      src: 'Dares, enquête Conditions de travail 2013, résultats pour la Guadeloupe comparés au national.',
       keep: 'Vos managers décident-ils, ou appliquent-ils ? C\'est la dimension Ouverture de la méthode C.R.E.O.L.E.' },
     gwada: { st: ['e', 'Établi'], t: 'Le profil guadeloupéen : agir sur l\'usure',
-      intro: 'Le taux de fréquence des accidents du travail en Guadeloupe est environ deux fois inférieur au national. La prévention locale gagne à cibler l\'usure et l\'organisation du travail.',
+      intro: 'Le taux de fréquence des accidents du travail en Guadeloupe est environ deux fois moins élevé qu\'au national. La prévention locale gagne à cibler l\'usure et l\'organisation du travail.',
       chart: () => hbars('Accidents du travail avec arrêt, par million d\'heures rémunérées (2022)', [['Guadeloupe, Saint-Martin, Saint-Barthélemy', 8.4, 'a'], ['Autres régions d\'outre-mer', 11.8, 'p'], ['France', 16.7, '']], 18, fr) + hbars('Part des troubles musculo-squelettiques dans les maladies professionnelles reconnues', [['Guadeloupe, 2011 à 2018', 90.7, 'a']], 100, v => fr(v) + ' %'),
       src: 'DEETS Guadeloupe, données 2022, publication novembre 2025 (1 481 accidents avec arrêt, 105 704 journées perdues). DEETS Guadeloupe, 313 cas reconnus entre 2011 et 2018, plus de 70 % concernant des femmes.',
       keep: 'En Guadeloupe, la prévention la plus utile porte sur la charge, la cadence et l\'organisation : la dimension Rythme.' },
@@ -124,10 +128,10 @@
   function openStudy(id) {
     const s = STUDIES[id]; if (!s || !modal) return false; lastFocus = document.activeElement;
     mBody.innerHTML = `<span class="st ${s.st[0]}"><i></i>${s.st[1]}</span><h3 id="mTitle">${s.t}</h3><p class="lead" style="font-size:1rem">${s.intro}</p><div>${s.chart()}</div><p class="source"><b>Source :</b> ${s.src}</p><div class="keep"><b>À retenir pour votre organisation.</b> ${s.keep}</div>`;
-    modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); $('.x', modal).focus();
+    modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); ['main', 'header', 'footer'].forEach(s => { const el = $(s); if (el) el.inert = true; }); $('.x', modal).focus();
     return true;
   }
-  function closeModal() { if (!modal?.classList.contains('open')) return; modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); lastFocus?.focus(); }
+  function closeModal() { if (!modal?.classList.contains('open')) return; modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); ['main', 'header', 'footer'].forEach(s => { const el = $(s); if (el) el.inert = false; }); lastFocus?.focus(); }
   $$('[data-study]').forEach(c => c.addEventListener('click', e => { if (openStudy(c.dataset.study)) e.preventDefault(); }));
   modal && $$('[data-close]', modal).forEach(c => c.addEventListener('click', closeModal));
   $$('.filters button').forEach(b => b.addEventListener('click', () => {
@@ -226,7 +230,9 @@
   }));
 
   /* ---------- liens Calendly ---------- */
-  $$('[data-cal]').forEach(a => { a.href = CAL; a.target = '_blank'; a.rel = 'noopener'; });
+  const calUrl = content => { const u = new URL(CAL); u.searchParams.set('utm_source', 'site'); u.searchParams.set('utm_content', content); return u.toString(); };
+  const pageId = location.pathname.replace(/^\/|\.html$/g, '').replace(/\W+/g, '-') || 'accueil';
+  $$('[data-cal]').forEach(a => { a.href = calUrl(pageId); a.target = '_blank'; a.rel = 'noopener'; });
 
   /* ---------- notification ---------- */
   const toast = document.createElement('div'); toast.className = 'toast'; toast.setAttribute('role', 'status'); document.body.appendChild(toast);
@@ -281,7 +287,7 @@
       ['Demander en premier', 'Demandez de l\'aide publiquement à votre équipe, pour montrer que demander est normal.'],
       ['Le merci daté', 'Une fois par semaine au moins, nommez à une personne un fait précis et daté de son travail, et son effet.']
     ];
-    const RITUEL = ['Le point des trois priorités', 'La réunion tenue', 'Le kozè du vendredi', 'Le tour des décisions', 'Le tour de table du lundi', 'Le travail invisible nommé'];
+    const RITUEL = ['Le point des trois priorités', 'La réunion tenue', 'Le Kozè du vendredi', 'Le tour des décisions', 'Le tour de table du lundi', 'Le travail invisible nommé'];
 
     const intro = $('#sIntro'), qv = $('#sQ'), rv = $('#sRes');
     const prog = $('.sprog', qv), meta = $('.sq-meta', qv), txt = $('.sq-txt', qv), ansEl = $('.answers', qv), back = $('#sBack');
@@ -322,7 +328,7 @@
       const pic = acc ? ACC[0] : PROF[lows[0]][0];
       const name = acc ? 'L\'équipe accordée' : 'L\'équipe ' + lows.slice(0, 2).map(i => PROF[i][1]).join(' et ');
       const desc = acc ? ACC[2] : lows.slice(0, 2).map(i => PROF[i][2]).join(' ');
-      const band = total <= 35 ? 'Pilotage à vue : les gestes de base ne sont pas encore installés, et le premier palier coûte peu.' : total <= 53 ? 'Les fondamentaux tiennent : ce qui coûte, ce sont les angles morts.' : 'Base solide : l\'enjeu est la régularité quand la charge augmente.';
+      const band = total <= 35 ? 'Premier palier : vos premiers gestes auront un effet rapide et demandent peu d\'effort.' : total <= 53 ? 'Les fondamentaux tiennent : ce qui coûte, ce sont les angles morts.' : 'Base solide : l\'enjeu est la régularité quand la charge augmente.';
       const g = acc ? [RITUEL[lows[0]], `Votre équipe est accordée. Pour le rester quand la charge monte, installez le rituel de votre dimension la plus basse (${DIMS[lows[0]].n}).`] : GESTE[lows[0]];
       last = { reponses: ans.join(','), scores: DIMS.map((d, i) => `${d.n} ${sc[i]}/12`).join(' · '), total, profil: name,
         dimension: DIMS[lows[0]].n, geste_titre: g[0], geste_texte: g[1] };
@@ -334,7 +340,7 @@
       view(rv); rv.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       $('#rName').focus({ preventScroll: true });
     }
-    $('#sAgain').addEventListener('click', () => { ans.fill(0); qi = 0; view(qv); render(); });
+    $('#sAgain').addEventListener('click', () => { ans.fill(0); qi = 0; view(qv); render(); const f = $('#sForm'); if (f) { f.classList.remove('sent'); $('button[type=submit]', f).disabled = false; } });
     const form = $('#sForm');
     form.addEventListener('submit', async e => {
       e.preventDefault();
@@ -343,12 +349,17 @@
       // envoi en formulaire encodé : requête simple, sans pré-vérification CORS
       const payload = new URLSearchParams({ ...last, prenom: fd.get('prenom'), email: fd.get('email'), structure: fd.get('structure') || '', effectif: fd.get('effectif'),
         consentement_resultat: String(!!fd.get('c1')), consentement_observatoire: String(!!fd.get('c2')), date: new Date().toISOString(), page: location.pathname });
-      const btn = $('button[type=submit]', form); btn.disabled = true;
+      if (fd.get('site_web')) { form.classList.add('sent'); return; } // champ piège rempli : envoi d'un robot, ignoré
+      const btn = $('button[type=submit]', form), err = $('.err', form), label = btn.textContent;
+      if (err) err.hidden = true;
+      btn.disabled = true; btn.textContent = 'Envoi en cours…';
+      const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 12000);
       try {
-        if (SCAN_ENDPOINT) { const r = await fetch(SCAN_ENDPOINT, { method: 'POST', body: payload }); if (!r.ok) throw new Error(r.status); }
+        if (SCAN_ENDPOINT) { const r = await fetch(SCAN_ENDPOINT, { method: 'POST', body: payload, signal: ctl.signal }); if (!r.ok) throw new Error(r.status); }
         else say('<b>Maquette :</b> l\'envoi sera branché sur un webhook Make, puis Brevo. Rien n\'a été transmis.');
-        form.classList.add('sent');
-      } catch (_) { say('L\'envoi n\'a pas abouti. Réessayez dans un instant.'); btn.disabled = false; }
+        form.classList.add('sent'); btn.textContent = label;
+      } catch (_) { if (err) err.hidden = false; else say('L\'envoi n\'a pas abouti. Réessayez dans un instant.'); btn.disabled = false; btn.textContent = label; }
+      finally { clearTimeout(to); }
     });
   }
 

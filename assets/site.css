@@ -57,7 +57,7 @@ img,svg{max-width:100%;display:block}
 a{color:inherit}
 button{font:inherit}
 :focus-visible{outline:2px solid var(--synapse-ink);outline-offset:3px;border-radius:6px}
-.navy :focus-visible,footer :focus-visible,.hero :focus-visible{outline-color:var(--synapse)}
+.navy :focus-visible,footer :focus-visible,.hero :focus-visible,header.nav :focus-visible,.dark :focus-visible,.dd-menu :focus-visible{outline-color:var(--synapse)}
 .wrap{width:min(1180px,100% - 32px);margin-inline:auto}
 .narrow{width:min(840px,100% - 32px);margin-inline:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -557,6 +557,9 @@ html:not(.js) .tabpanel[hidden]{display:grid!important;margin-top:26px}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--muted)}
 .consent input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--navy)}
 .sform .fine{font-size:.78rem;color:var(--muted)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sform .err{padding:14px 16px;border-radius:12px;background:#FBEAEA;color:#7A1F1F;font-size:.9rem}
+.sform .err[hidden]{display:none}
 .sform .ok{display:none;padding:14px 16px;border-radius:12px;background:#E7F3EC;color:#1E5A40;font-size:.9rem}
 .sform.sent .ok{display:block}
 .band{font-size:.9rem;color:var(--muted);margin-top:14px}
@@ -591,7 +594,7 @@ html:not(.js) .tabpanel[hidden]{display:grid!important;margin-top:26px}
 .st.m i{background:var(--accent);border-radius:2px}
 .st.o i{border:2px solid var(--petrol);border-radius:50%}
 .ecards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.ecard{appearance:none;text-align:left;font:inherit;color:inherit;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px;cursor:pointer;display:flex;flex-direction:column;gap:12px;transition:box-shadow var(--t),border-color var(--t)}
+.ecard{text-align:left;color:inherit;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px;transition:box-shadow var(--t),border-color var(--t)}
 .ecard:hover{box-shadow:var(--sh-2);border-color:var(--gold-line)}
 .ecard.hide{display:none}
 .ecard h3{font-size:1.12rem;line-height:1.25}
@@ -633,7 +636,7 @@ html:not(.js) .tabpanel[hidden]{display:grid!important;margin-top:26px}
 /* =====================================================================
    14. PREUVE, AVIS, À PROPOS, OUTILS
    ===================================================================== */
-.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .rv{padding:24px;border-radius:20px;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
 .stars{display:inline-flex;gap:2px;color:var(--gold)}
 .stars svg{width:16px;height:16px;fill:currentColor}
@@ -788,7 +791,15 @@ pre.tok{background:var(--navy-3);color:#E8ECF8;border-radius:18px;padding:20px;o
 /* =====================================================================
    17. RESPONSIVE ET MOUVEMENT RÉDUIT
    ===================================================================== */
+.menu .m-only{display:none}
+footer li a{display:inline-block;padding:4px 0}
+footer .fh{color:#fff;font:600 .78rem var(--sans);letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px}
+.ecard .e-sum{font-size:.92rem;line-height:1.55;margin:0}
+.ecard .e-src{font-size:.8rem;color:var(--muted,#5b6478);margin:0}
+.ecard .tlink{align-self:flex-start;background:none;border:0;padding:0;font:inherit;font-weight:600;cursor:pointer;margin-top:auto}
 @media (max-width:1180px){
+  .menu.open .m-only{display:block}
+  .menu.open .m-only.m-scan a{background:var(--gold);color:var(--ink-btn);border-radius:999px;text-align:center}
   .menu{display:none}
   .burger{display:grid}
   .menu.open{display:flex;position:absolute;top:74px;left:16px;right:16px;flex-direction:column;align-items:stretch;padding:12px;border-radius:18px;background:rgba(13,27,75,.98);box-shadow:0 30px 60px rgba(0,0,0,.35);max-height:calc(100svh - 90px);overflow:auto}
