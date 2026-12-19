@@ -196,6 +196,19 @@
     $$('input', calc).forEach(i => i.addEventListener('input', run)); run();
   }
 
+  /* ---------- mini-calculateur d'accueil : temps réinvesti (2 curseurs) ---------- */
+  const mini = $('#mini');
+  if (mini) {
+    const run = () => {
+      const M = +$('#mM', mini).value, G = +$('#mG', mini).value;
+      $$('output', mini).forEach(o => { const i = $('#' + o.htmlFor, mini); o.textContent = i.dataset.fmt ? i.dataset.fmt.replace('%v', (+i.value).toLocaleString('fr-FR')) : i.value; });
+      const h = M * 35 * 44 * 0.22 * G / 100; /* managers x 35 h x 44 semaines x 22 % d'urgences x part réorganisée */
+      $('#mH', mini).textContent = Math.round(h).toLocaleString('fr-FR');
+      $('#mD', mini).textContent = Math.round(h / 7).toLocaleString('fr-FR');
+    };
+    $$('input', mini).forEach(i => i.addEventListener('input', run)); run();
+  }
+
 
   /* ---------- calculateur de passerelle : 60 jours de déduction ---------- */
   const pc = $('#pcalc');

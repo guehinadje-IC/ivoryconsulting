@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=5.4">
+<link rel="stylesheet" href="assets/site.css?v=5.5">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {
@@ -93,6 +93,19 @@
     "neurosciences cognitives",
     "qualité de vie et des conditions de travail"
    ]
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Découvrir comment j'accompagne les équipes",
+   "description": "Nadjé Guehi présente en moins d'une minute sa façon d'accompagner les managers : situations de terrain, test en direct et geste à mettre en pratique, avec un aperçu des huit leçons de la mini-formation gratuite Tèt Pozé.",
+   "thumbnailUrl": "https://ivoryconsulting.fr/video/decouvrir-ivory-consulting-poster.jpg",
+   "uploadDate": "2026-12-19",
+   "duration": "PT52S",
+   "contentUrl": "https://ivoryconsulting.fr/video/decouvrir-ivory-consulting.mp4",
+   "inLanguage": "fr",
+   "publisher": {
+    "@id": "https://ivoryconsulting.fr/#cabinet"
+   }
   },
   {
    "@type": "FAQPage",
@@ -193,6 +206,29 @@
     <li><b>Par où commencer</b><strong>Le Scan gratuit</strong><a href="scan.html">8 minutes, résultat immédiat</a></li>
     <li><b>Pour qui</b><strong>Dirigeants et RH</strong>Structures jusqu'à 50 salariés.</li>
   </ol>
+</section>
+
+<section class="sec" id="video">
+  <div class="wrap video-grid">
+    <figure class="vid">
+      <video controls preload="none" playsinline width="720" height="1280" poster="video/decouvrir-ivory-consulting-poster.jpg" aria-label="Vidéo : Nadjé Guehi présente sa façon d'accompagner les équipes, en moins d'une minute">
+        <source src="video/decouvrir-ivory-consulting.mp4" type="video/mp4">
+        Votre navigateur ne peut pas lire cette vidéo. <a href="video/decouvrir-ivory-consulting.mp4">Télécharger la vidéo</a>
+      </video>
+    </figure>
+    <div>
+      <span class="kicker">Découvrir comment j'accompagne</span>
+      <h2 style="margin-top:14px">Moins d'une minute pour me voir <em>à l'œuvre</em></h2>
+      <p class="lead" style="margin-top:12px">Vous voyez comment j'anime, avec des situations de terrain, un petit test à faire en direct et un geste à mettre en pratique le lendemain. Un aperçu de chacune des huit leçons de ma mini-formation gratuite.</p>
+      <ul class="vlist">
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Des situations que vous connaissez dans vos équipes</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Un test à faire en direct, sans préparation</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Un geste concret par jour, à tester sur le terrain</li>
+      </ul>
+      <p class="vnote">Sous-titres intégrés, le son est facultatif.</p>
+      <div class="ctas" style="margin-top:20px"><a class="tlink" href="ressources.html#mini-formation">Découvrir la mini-formation gratuite →</a></div>
+    </div>
+  </div>
 </section>
 
 <section class="sec bg-paper" id="parcours">
@@ -317,6 +353,17 @@
         </div>
         <div class="legend"><span><i style="background:var(--navy)"></i>Gestion des urgences</span><span><i style="background:var(--accent)"></i>Tâches administratives</span></div>
         <p class="source"><b>Source :</b> Anact et Malakoff Humanis, sondage Toluna auprès de 1 101 managers, avril et mai 2026, France.</p>
+        <div class="minicalc" id="mini" aria-live="polite">
+          <div>
+            <span class="kicker">Du temps à reprendre</span>
+            <p class="mini-q" style="margin-top:8px">Combien d'heures pouvez-vous rendre au travail de fond ?</p>
+          </div>
+          <div class="field"><label for="mM">Managers dans votre structure <output for="mM">5</output></label><input id="mM" type="range" min="1" max="30" value="5"></div>
+          <div class="field"><label for="mG">Part des urgences que vous réorganisez <output for="mG">20 %</output></label><input id="mG" type="range" min="5" max="50" step="5" value="20" data-fmt="%v %"></div>
+          <p class="mini-out"><b id="mH">339</b> heures rendues au travail de fond chaque année, soit <b id="mD">48</b> journées de 7 heures.</p>
+          <p class="mini-note">Estimation : 22 % du temps d'un manager à 35 h par semaine, sur 44 semaines.</p>
+          <a class="tlink" href="ressources.html#calculateur">Calculer le coût de mes réunions →</a>
+        </div>
       </div>
       <div class="big-stats">
         <div class="stat"><div class="n">52&nbsp;%</div><p>des managers citent la détection des risques pour la santé mentale de leur équipe parmi leurs principales difficultés.</p></div>
@@ -408,6 +455,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=5.4" defer></script>
+<script src="assets/site.js?v=5.5" defer></script>
 </body>
 </html>
